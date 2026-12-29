@@ -5,33 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pedro Henrique Mendonça: sites, marketplaces e automações</title>
   <meta name="description" content="Desenvolvedor em Vila Velha, ES. Faço sites, cuido de lojas em marketplaces e automatizo tarefas repetitivas para empresas." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1b4db3" />
+  <meta property="og:site_name" content="Pedro Henrique Mendonça" />
   <meta property="og:title" content="Pedro Henrique Mendonça: sites, marketplaces e automações" />
   <meta property="og:description" content="Eu cuido da parte digital da sua empresa. Veja os trabalhos e peça um orçamento pelo WhatsApp." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="fr_FR" />
   <meta property="og:url" content="https://pedromendonca2.github.io/" />
   <meta property="og:image" content="https://pedromendonca2.github.io/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pedro Henrique Mendonça: sites, marketplaces e automações" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://pedromendonca2.github.io/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pedro Henrique Mendonça",
-    "jobTitle": "Desenvolvedor de software",
-    "url": "https://pedromendonca2.github.io/",
-    "email": "mailto:mendonca.phsm@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR" },
-    "knowsAbout": ["Desenvolvimento de sites", "Gestão de marketplace", "Automação de processos", "Inteligência artificial"],
-    "sameAs": ["https://github.com/pedromendonca2", "https://www.linkedin.com/in/pedro-henrique-mendon%C3%A7a-23932426a"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://pedromendonca2.github.io/#person",
+        "name": "Pedro Henrique Mendonça",
+        "jobTitle": "Desenvolvedor de software",
+        "url": "https://pedromendonca2.github.io/",
+        "email": "mailto:mendonca.phsm@gmail.com",
+        "telephone": "+55-27-99904-6516",
+        "address": { "@type": "PostalAddress", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR" },
+        "knowsLanguage": ["pt-BR", "en", "es", "fr"],
+        "knowsAbout": ["Desenvolvimento de sites", "Gestão de marketplace", "Automação de processos", "Inteligência artificial"],
+        "sameAs": ["https://github.com/pedromendonca2", "https://www.linkedin.com/in/pedro-henrique-mendon%C3%A7a-23932426a"]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://pedromendonca2.github.io/#service",
+        "name": "Pedro Henrique Mendonça — Sites, Marketplaces e Automações",
+        "description": "Desenvolvimento de sites e landing pages, gestão de lojas em marketplaces, automação de tarefas e sistemas com IA sob medida.",
+        "url": "https://pedromendonca2.github.io/",
+        "image": "https://pedromendonca2.github.io/assets/og.png",
+        "telephone": "+55-27-99904-6516",
+        "email": "mailto:mendonca.phsm@gmail.com",
+        "founder": { "@id": "https://pedromendonca2.github.io/#person" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR" },
+        "areaServed": [
+          { "@type": "City", "name": "Vila Velha" },
+          { "@type": "City", "name": "Vitória" },
+          { "@type": "AdministrativeArea", "name": "Espírito Santo" },
+          { "@type": "Country", "name": "Brasil" },
+          { "@type": "Country", "name": "Portugal" }
+        ],
+        "availableLanguage": ["Portuguese", "English", "Spanish", "French"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços digitais",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites e landing pages" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestão de marketplace" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automações de processos e WhatsApp" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas e inteligência artificial sob medida" } }
+          ]
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -45,6 +88,7 @@
       <a href="#trabalhos" data-i18n="navWork">Trabalhos</a>
       <a href="#como-funciona" data-i18n="navHow">Como funciona</a>
       <a href="#sobre" data-i18n="navAbout">Sobre</a>
+      <a class="menu-contato" href="#contato" data-i18n="navQuote">Pedir orçamento</a>
     </nav>
     <div class="idiomas" role="group" aria-label="Idioma" data-i18n-label="langLabel">
       <button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button>
@@ -308,6 +352,9 @@
         <li><h3 data-i18n="how3">Construção</h3><p data-i18n="how3b">Você acompanha por um link de teste e pede ajustes antes de publicar.</p></li>
         <li><h3 data-i18n="how4">Entrega</h3><p data-i18n="how4b">Tudo fica no seu nome, com os acessos e a explicação de como usar.</p></li>
       </ol>
+      <div class="passos-acao">
+        <a class="botao cheio" href="https://wa.me/5527999046516" data-wa="waHello" target="_blank" rel="noopener" data-i18n="howCta">Conversar sobre o meu projeto</a>
+      </div>
     </section>
 
     <section class="faixa sobre" id="sobre">
@@ -366,6 +413,6 @@
     <a href="#topo" data-i18n="footTop">Voltar ao topo</a>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

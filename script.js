@@ -13,6 +13,7 @@ const textos = {
   },
   en: {
     pageTitle: "Pedro Henrique Mendonça: websites, marketplaces and automation",
+    pageDescription: "Developer in Vila Velha, Brazil. I build websites, manage marketplace stores and automate repetitive work for businesses.",
     skip: "Skip to content",
     navLabel: "Sections",
     langLabel: "Language",
@@ -107,6 +108,7 @@ const textos = {
     how3b: "You follow along on a test link and ask for changes before launch.",
     how4: "Handover",
     how4b: "Everything is in your name, with the logins and an explanation of how to use it.",
+    howCta: "Talk about my project",
     aboutTitle: "Who does the work",
     about1: "I'm a full-stack developer: I build the screen your customer sees, the server behind it and the launch. My recent projects have involved a lot of artificial intelligence.",
     about2: "I've built a system for doctors, an app for people who train and a library for people who read. Each time, I start with who will use it and what they need to get done.",
@@ -142,6 +144,7 @@ const textos = {
   },
   es: {
     pageTitle: "Pedro Henrique Mendonça: sitios web, marketplaces y automatización",
+    pageDescription: "Desarrollador en Vila Velha, Brasil. Creo sitios web, gestiono tiendas en marketplaces y automatizo tareas repetitivas para empresas.",
     skip: "Ir al contenido",
     navLabel: "Secciones",
     langLabel: "Idioma",
@@ -236,6 +239,7 @@ const textos = {
     how3b: "Sigues el avance en un enlace de prueba y pides ajustes antes de publicar.",
     how4: "Entrega",
     how4b: "Todo queda a tu nombre, con los accesos y la explicación de cómo usarlo.",
+    howCta: "Hablar sobre mi proyecto",
     aboutTitle: "Quién hace el trabajo",
     about1: "Soy desarrollador full stack: hago la pantalla que ve el cliente, el servidor que hay detrás y la publicación. En los últimos proyectos he trabajado mucho con inteligencia artificial.",
     about2: "He creado un sistema para médicos, una aplicación para quienes entrenan y una biblioteca para quienes leen. Siempre empiezo por entender quién lo va a usar y qué necesita resolver.",
@@ -271,6 +275,7 @@ const textos = {
   },
   fr: {
     pageTitle: "Pedro Henrique Mendonça : sites web, marketplaces et automatisation",
+    pageDescription: "Développeur à Vila Velha, au Brésil. Je crée des sites web, je gère des boutiques sur les marketplaces et j’automatise les tâches répétitives des entreprises.",
     skip: "Aller au contenu",
     navLabel: "Rubriques",
     langLabel: "Langue",
@@ -365,6 +370,7 @@ const textos = {
     how3b: "Vous suivez l’avancement sur un lien de test et demandez des ajustements avant la mise en ligne.",
     how4: "Livraison",
     how4b: "Tout est à votre nom, avec les accès et les explications d’utilisation.",
+    howCta: "Parler de mon projet",
     aboutTitle: "Qui fait le travail",
     about1: "Je suis développeur full stack : je crée l’écran que voit le client, le serveur derrière et la mise en ligne. Mes derniers projets ont beaucoup fait appel à l’intelligence artificielle.",
     about2: "J’ai créé un système pour des médecins, une application pour des sportifs et une bibliothèque pour des lecteurs. Je commence toujours par comprendre qui va l’utiliser et ce que cette personne doit résoudre.",
@@ -410,7 +416,10 @@ const alvos = [
   ["data-i18n-label", (el) => el.getAttribute("aria-label"), (el, v) => { el.setAttribute("aria-label", v); }],
 ];
 
+const metaDescription = document.querySelector('meta[name="description"]');
+
 textos.pt.pageTitle = document.title;
+textos.pt.pageDescription = metaDescription?.getAttribute("content") || "";
 for (const [atributo, ler] of alvos) {
   for (const el of document.querySelectorAll(`[${atributo}]`)) {
     textos.pt[el.getAttribute(atributo)] = ler(el);
@@ -424,6 +433,7 @@ function trocarIdioma(novo) {
   idioma = textos[novo] ? novo : "pt";
   document.documentElement.lang = idiomaHtml[idioma];
   document.title = t("pageTitle");
+  metaDescription?.setAttribute("content", t("pageDescription"));
   for (const [atributo, , gravar] of alvos) {
     for (const el of document.querySelectorAll(`[${atributo}]`)) gravar(el, t(el.getAttribute(atributo)));
   }
@@ -437,6 +447,13 @@ for (const botao of document.querySelectorAll("[data-lang]")) {
   botao.addEventListener("click", () => {
     trocarIdioma(botao.dataset.lang);
     try { localStorage.setItem("portfolio-language", idioma); } catch { /* navegação privada */ }
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", idioma);
+        history.replaceState(null, "", url);
+      }
+    } catch { /* fallback sem history */ }
   });
 }
 
@@ -451,9 +468,12 @@ function montarPedido(form) {
 
 document.querySelector("#pedido").addEventListener("submit", (evento) => {
   evento.preventDefault();
-  window.open(linkWhatsApp(montarPedido(evento.currentTarget)), "_blank", "noopener");
+  const url = linkWhatsApp(montarPedido(evento.currentTarget));
+  const janela = window.open(url, "_blank", "noopener");
+  if (!janela) window.location.href = url;
 });
 
 let salvo = null;
 try { salvo = localStorage.getItem("portfolio-language"); } catch { /* navegação privada */ }
-trocarIdioma(salvo || "pt");
+const langUrl = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+trocarIdioma((langUrl && textos[langUrl]) ? langUrl : (salvo || "pt"));

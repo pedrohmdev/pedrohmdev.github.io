@@ -72,6 +72,7 @@ h3 { font-size: 1.45rem; }
 .nome-curto { display: none; }
 .menu { display: flex; gap: 4px; }
 .menu a { padding: 11px 12px; text-decoration: none; font-weight: 500; border-radius: 8px; }
+.menu-contato { display: none; }
 .idiomas { display: flex; }
 .idiomas button {
   min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 8px;
@@ -154,6 +155,7 @@ h3 { font-size: 1.45rem; }
   border-radius: 50%; background: var(--rosa-forte); border: 5px solid var(--azul);
 }
 .passos p { margin-top: 8px; color: var(--texto-suave); }
+.passos-acao { margin-top: clamp(28px, 4vw, 40px); }
 
 /* Sobre */
 .sobre { background: var(--azul-claro); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); }
@@ -194,6 +196,7 @@ form small { color: var(--texto-suave); font-size: .92rem; }
   .topo .botao { display: none; }
   .menu { order: 3; width: calc(100% + 24px); overflow-x: auto; margin-inline: -12px; }
   .menu a { flex: none; }
+  .menu-contato { display: inline-block; color: var(--amarelo); font-weight: 700; }
   html { scroll-padding-top: 116px; }
   .passos ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
 }
@@ -210,7 +213,7 @@ form small { color: var(--texto-suave); font-size: .92rem; }
   .passos li { border-top: 0; border-left: 6px solid var(--azul); padding: 0 0 30px 28px; }
   .passos li::before { top: 0; left: -15px; }
   .passos li:last-child { padding-bottom: 0; }
-  .acoes .botao { width: 100%; }
+  .acoes .botao, .passos-acao .botao { width: 100%; }
 }
 
 @media (max-width: 480px) {
