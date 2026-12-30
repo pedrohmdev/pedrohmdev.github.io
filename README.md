@@ -2,7 +2,7 @@
 
 Site de **Pedro Henrique Mendonça**, desenvolvedor em Vila Velha, ES: serviços, trabalhos e pedido de orçamento.
 
-### [Acessar o site →](https://pedrohmdev.github.io/pedromendonca2.github.io/)
+### [Acessar o site →](https://pedrohmdev.github.io/)
 
 ## Como é feito
 

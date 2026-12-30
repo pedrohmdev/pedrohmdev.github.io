@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pedrohmdev.github.io/pedromendonca2.github.io/sitemap.xml
+Sitemap: https://pedrohmdev.github.io/sitemap.xml
